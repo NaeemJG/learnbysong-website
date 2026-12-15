@@ -35,7 +35,7 @@
   a { color: var(--sky); }
 
   /* ---------- header ---------- */
-  header { padding: 18px 0; }
+  header { padding: 22px 0; }
   .nav { display: flex; align-items: center; justify-content: space-between; }
   .logo {
     display: flex; align-items: center; gap: 10px;
@@ -57,7 +57,7 @@
   .btn:hover { background: #7BB8FF; }
 
   /* ---------- hero ---------- */
-  .hero { padding: 64px 0 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .hero { padding: 64px 24px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
   .hero h1 {
     font-size: clamp(2.6rem, 5.2vw, 4rem); font-weight: 800; letter-spacing: -.02em;
     margin-bottom: 18px; text-wrap: balance;
@@ -192,7 +192,12 @@
   :focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
 
   @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 40px; }
+    .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 44px; padding-bottom: 8px; }
+    .hero h1 { font-size: clamp(2.2rem, 9vw, 2.6rem); }
+  }
+  @media (max-width: 560px) {
+    .nav-links a:not(.btn) { display: none; } /* Support is also in the footer */
+    .logo { font-size: 1.2rem; }
     .steps { grid-template-columns: 1fr; }
     .bento { grid-template-columns: 1fr 1fr; }
     .cell, .cell.wide { grid-column: span 2; }
