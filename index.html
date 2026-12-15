@@ -4,113 +4,204 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Polyoke — Learn languages by singing</title>
-<meta name="description" content="Polyoke (polyglot + karaoke) turns real music into language lessons. Learn Thai, Japanese, Korean, Spanish, Chinese and more by singing the songs you love — synced lyrics, instant translations, easy pronunciation.">
+<meta name="description" content="Polyoke (polyglot + karaoke) turns the songs you love into language lessons — synced karaoke lyrics, instant translations, easy pronunciation, and study games built from what you just sang. Thai, Japanese, Korean, Spanish and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme: dark; }
+  :root {
+    color-scheme: dark;
+    --ink: #0D1117;
+    --panel: #161B22;
+    --line: #30363D;
+    --sky: #58A6FF;
+    --lime: #3FB950;
+    --coral: #F78166;
+    --lilac: #BC8CFF;
+    --text: #E6EDF3;
+    --dim: #8B949E;
+    --gloss: #AEB8C3;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+    --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
   * { box-sizing: border-box; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    margin: 0; background: #0D1117; color: #E6EDF3; line-height: 1.6;
+    font-family: var(--body);
+    margin: 0; background: var(--ink); color: var(--text); line-height: 1.6;
+    font-size: 16px;
   }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--sky); }
 
-  header { padding: 20px 0; border-bottom: 1px solid #21262D; }
+  /* ---------- header ---------- */
+  header { padding: 18px 0; }
   .nav { display: flex; align-items: center; justify-content: space-between; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--display); font-weight: 800; font-size: 1.3rem; letter-spacing: -.01em;
+  }
   .logo .mark {
-    width: 34px; height: 34px; border-radius: 9px; background: #58A6FF;
-    display: grid; place-items: center; font-size: 1.05rem;
+    width: 36px; height: 36px; border-radius: 10px; background: var(--sky);
+    display: grid; place-items: center; font-size: 1.1rem;
   }
-  .logo .head { color: #58A6FF; }
-  .nav a { color: #8B949E; text-decoration: none; font-size: .95rem; margin-left: 18px; }
-  .nav a:hover { color: #E6EDF3; }
-  .nav a.cta {
-    color: #0D1117; background: #58A6FF; border-radius: 8px; padding: 7px 14px; font-weight: 600;
+  .logo .head { color: var(--sky); }
+  .nav-links { display: flex; align-items: center; gap: 20px; }
+  .nav-links a { color: var(--dim); text-decoration: none; font-size: .95rem; }
+  .nav-links a:hover { color: var(--text); }
+  .btn {
+    display: inline-block; background: var(--sky); color: var(--ink) !important;
+    font-weight: 600; text-decoration: none; border: 0; cursor: pointer;
+    border-radius: 10px; padding: 10px 18px; font-size: .95rem; font-family: var(--body);
   }
-  .nav a.cta:hover { background: #7BB8FF; color: #0D1117; }
+  .btn:hover { background: #7BB8FF; }
 
-  .hero { text-align: center; padding: 80px 0 56px; }
-  .hero h1 { font-size: clamp(2.1rem, 5.5vw, 3.4rem); line-height: 1.15; margin: 0 0 14px; }
-  .hero h1 em { color: #58A6FF; font-style: normal; }
-  .hero .tagline { color: #E6EDF3; font-size: 1.25rem; font-weight: 600; margin: 0 0 10px; }
-  .hero p.sub { color: #8B949E; font-size: 1.1rem; max-width: 560px; margin: 0 auto 30px; }
-  .saypoly {
-    display: inline-block; margin: 0 0 26px; color: #8B949E; font-size: .95rem;
-    border: 1px solid #30363D; background: #161B22; border-radius: 999px; padding: 6px 16px;
+  /* ---------- hero ---------- */
+  .hero { padding: 64px 0 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .hero h1 {
+    font-size: clamp(2.6rem, 5.2vw, 4rem); font-weight: 800; letter-spacing: -.02em;
+    margin-bottom: 18px;
   }
-  .saypoly b { color: #BC8CFF; font-weight: 600; }
-  .herocta {
-    display: inline-block; background: #58A6FF; color: #0D1117; font-weight: 700;
-    font-size: 1.05rem; border-radius: 12px; padding: 14px 30px; text-decoration: none;
-  }
-  .herocta:hover { background: #7BB8FF; }
-  .badges { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
-  .badge {
-    border: 1px solid #30363D; background: #161B22; border-radius: 12px;
-    padding: 10px 20px; color: #8B949E; font-size: .9rem;
-  }
-  .badge strong { color: #E6EDF3; display: block; font-size: .98rem; }
+  .hero .sub { color: var(--dim); font-size: 1.1rem; max-width: 46ch; margin: 0 0 14px; }
+  .hero .saypoly { color: var(--gloss); font-size: .95rem; margin: 0 0 30px; }
+  .hero .saypoly b { font-weight: 600; color: var(--lilac); }
+  .hero-ctas { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .hero-ctas .big { padding: 14px 26px; font-size: 1.05rem; border-radius: 12px; }
+  .hero-ctas .stores { color: var(--dim); font-size: .88rem; line-height: 1.4; }
 
-  .features {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px; padding: 24px 0 72px;
+  /* ---------- karaoke demo ---------- */
+  .demo {
+    position: relative; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 20px; padding: 26px 24px 22px;
+    box-shadow: 0 0 80px rgba(88, 166, 255, .09), 0 0 160px rgba(188, 140, 255, .06);
   }
-  .card {
-    background: #161B22; border: 1px solid #30363D; border-radius: 16px; padding: 22px;
+  .demo-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .demo-song { display: flex; align-items: center; gap: 10px; }
+  .demo-cover {
+    width: 38px; height: 38px; border-radius: 9px; flex: none;
+    background: linear-gradient(135deg, var(--coral), var(--lilac));
+    display: grid; place-items: center; font-size: 1rem;
   }
-  .card .icon {
-    width: 44px; height: 44px; border-radius: 12px; background: rgba(88,166,255,.12);
-    display: grid; place-items: center; font-size: 1.3rem; margin-bottom: 12px;
+  .demo-song .t { font-weight: 600; font-size: .92rem; line-height: 1.3; }
+  .demo-song .a { color: var(--dim); font-size: .8rem; line-height: 1.3; }
+  .demo-lang {
+    font-size: .8rem; color: var(--gloss); border: 1px solid var(--line);
+    border-radius: 999px; padding: 4px 12px;
   }
-  .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
-  .card p { margin: 0; color: #8B949E; font-size: .95rem; }
+  .lyric { min-height: 120px; }
+  .lyric-line { font-size: 1.7rem; font-weight: 600; line-height: 1.5; letter-spacing: .01em; }
+  .lyric-line .w { color: var(--dim); transition: color .25s; padding: 0 1px; border-radius: 6px; position: relative; }
+  .lyric-line .w.on { color: var(--text); }
+  .lyric-line .w.now { color: var(--sky); background: #388BFD26; }
+  .pron { color: var(--gloss); font-size: .95rem; margin-top: 6px; min-height: 1.5em; }
+  .trans { color: var(--lime); font-size: .98rem; margin-top: 10px; min-height: 1.5em; }
+  .popup {
+    position: absolute; left: 24px; right: 24px; bottom: 74px;
+    background: var(--ink); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 16px; font-size: .9rem; line-height: 1.45;
+    opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s;
+    pointer-events: none; box-shadow: 0 12px 32px rgba(0,0,0,.5);
+  }
+  .popup.show { opacity: 1; transform: none; }
+  .popup .pw { font-weight: 600; font-size: 1.05rem; }
+  .popup .pw small { color: var(--lilac); font-weight: 400; margin-left: 8px; }
+  .popup .pm { color: var(--gloss); }
+  .demo-bar { display: flex; align-items: center; gap: 12px; margin-top: 22px; }
+  .playdot {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--sky); flex: none;
+    display: grid; place-items: center; color: var(--ink); font-size: .8rem;
+  }
+  .track { flex: 1; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+  .track i { display: block; height: 100%; width: 0; background: var(--sky); }
+  .demo-hint { text-align: center; color: var(--dim); font-size: .8rem; margin-top: 14px; }
 
-  .langs { text-align: center; padding: 0 0 72px; }
-  .langs h2 { font-size: 1.3rem; margin-bottom: 8px; }
-  .langs p { color: #8B949E; margin: 0 0 18px; }
-  .flagrow { font-size: 1.8rem; letter-spacing: 8px; }
+  /* ---------- sections ---------- */
+  main section.wrap { padding-bottom: 96px; }
+  .kicker { font-size: clamp(1.7rem, 3.2vw, 2.3rem); font-weight: 700; letter-spacing: -.015em; margin-bottom: 10px; }
+  .lede { color: var(--dim); max-width: 60ch; margin: 0 0 36px; }
 
-  .beta { padding: 0 0 80px; }
+  /* how it works — a real sequence */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .step { border-left: 3px solid var(--line); padding: 4px 0 4px 18px; }
+  .step:nth-child(1) { border-color: var(--sky); }
+  .step:nth-child(2) { border-color: var(--coral); }
+  .step:nth-child(3) { border-color: var(--lime); }
+  .step h3 { font-size: 1.15rem; margin-bottom: 6px; }
+  .step p { margin: 0; color: var(--dim); font-size: .95rem; }
+
+  /* features — bento */
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .cell {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px;
+    grid-column: span 2;
+  }
+  .cell.wide { grid-column: span 3; }
+  .cell h3 { font-size: 1.1rem; margin: 0 0 8px; display: flex; align-items: center; gap: 10px; }
+  .cell p { margin: 0; color: var(--dim); font-size: .95rem; }
+  .cell .lamp { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .lamp.sky { background: var(--sky); box-shadow: 0 0 12px var(--sky); }
+  .lamp.coral { background: var(--coral); box-shadow: 0 0 12px var(--coral); }
+  .lamp.lime { background: var(--lime); box-shadow: 0 0 12px var(--lime); }
+  .lamp.lilac { background: var(--lilac); box-shadow: 0 0 12px var(--lilac); }
+
+  /* languages */
+  .langchips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    border: 1px solid var(--line); background: var(--panel); border-radius: 999px;
+    padding: 8px 16px; font-size: .95rem; color: var(--gloss); display: flex; gap: 8px; align-items: center;
+  }
+
+  /* beta */
+  .betagrid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .betagrid .pitch h2 { margin-bottom: 12px; }
+  .betagrid .pitch p { color: var(--dim); margin: 0 0 16px; }
+  .betagrid .pitch ul { color: var(--gloss); padding-left: 20px; margin: 0; font-size: .95rem; }
+  .betagrid .pitch li { margin: 8px 0; }
   .betacard {
-    background: #161B22; border: 1px solid #30363D; border-radius: 20px;
-    padding: 36px 28px; max-width: 560px; margin: 0 auto; text-align: center;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 28px;
   }
-  .betacard h2 { margin: 0 0 8px; font-size: 1.5rem; }
-  .betacard > p { color: #8B949E; margin: 0 0 24px; font-size: .98rem; }
-  .betaform { display: grid; gap: 14px; text-align: left; }
-  .betaform label.fieldlabel { font-size: .88rem; color: #8B949E; display: block; margin-bottom: 6px; }
+  .betaform { display: grid; gap: 14px; }
+  .betaform .fieldlabel { font-size: .88rem; color: var(--dim); display: block; margin-bottom: 6px; }
   .betaform input[type="email"], .betaform input[type="text"] {
-    width: 100%; background: #0D1117; color: #E6EDF3; border: 1px solid #30363D;
-    border-radius: 10px; padding: 12px 14px; font-size: 1rem; outline: none;
+    width: 100%; background: var(--ink); color: var(--text); border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px 14px; font-size: 1rem; outline: none; font-family: var(--body);
   }
-  .betaform input:focus { border-color: #58A6FF; }
+  .betaform input:focus { border-color: var(--sky); }
   .platforms { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .platforms input { position: absolute; opacity: 0; pointer-events: none; }
   .platforms label.choice {
-    display: block; border: 1px solid #30363D; background: #0D1117; border-radius: 10px;
-    padding: 12px; text-align: center; cursor: pointer; color: #8B949E; font-size: .95rem;
+    display: block; border: 1px solid var(--line); background: var(--ink); border-radius: 10px;
+    padding: 12px; text-align: center; cursor: pointer; color: var(--dim); font-size: .92rem;
   }
-  .platforms label.choice span { display: block; color: #E6EDF3; font-weight: 600; font-size: 1rem; }
-  .platforms input:checked + label.choice { border-color: #58A6FF; background: rgba(88,139,253,.15); color: #C7D0DA; }
-  .betaform button {
-    background: #58A6FF; color: #0D1117; font-weight: 700; font-size: 1.02rem;
-    border: 0; border-radius: 10px; padding: 14px; cursor: pointer;
-  }
-  .betaform button:hover { background: #7BB8FF; }
+  .platforms label.choice span { display: block; color: var(--text); font-weight: 600; font-size: 1rem; }
+  .platforms input:focus-visible + label.choice { outline: 2px solid var(--sky); outline-offset: 2px; }
+  .platforms input:checked + label.choice { border-color: var(--sky); background: #388BFD26; color: var(--gloss); }
+  .betaform button { width: 100%; font-size: 1.02rem; padding: 14px; border-radius: 10px; }
   .betaform button:disabled { opacity: .6; cursor: default; }
-  .finehint { color: #484F58; font-size: .82rem; margin: 2px 0 0; text-align: center; }
+  .finehint { color: var(--dim); font-size: .82rem; margin: 2px 0 0; text-align: center; }
   .formmsg { border-radius: 10px; padding: 12px 14px; font-size: .95rem; display: none; }
-  .formmsg.ok { display: block; background: rgba(63,185,80,.12); border: 1px solid #3FB950; color: #E6EDF3; }
-  .formmsg.err { display: block; background: rgba(247,129,102,.1); border: 1px solid #F78166; color: #E6EDF3; }
-  .formmsg a { color: #58A6FF; }
+  .formmsg.ok { display: block; background: rgba(63,185,80,.12); border: 1px solid var(--lime); }
+  .formmsg.err { display: block; background: rgba(247,129,102,.1); border: 1px solid var(--coral); }
 
-  footer {
-    border-top: 1px solid #21262D; padding: 28px 0 48px; color: #484F58; font-size: .9rem;
-  }
-  footer .wrap { display: flex; width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-  footer a { color: #8B949E; text-decoration: none; margin-left: 18px; }
+  footer { border-top: 1px solid #21262D; padding: 28px 0 48px; color: #484F58; font-size: .9rem; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer a { color: var(--dim); text-decoration: none; margin-left: 18px; }
   footer a:first-child { margin-left: 0; }
-  footer a:hover { color: #E6EDF3; }
+  footer a:hover { color: var(--text); }
+
+  :focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 40px; }
+    .steps { grid-template-columns: 1fr; }
+    .bento { grid-template-columns: 1fr 1fr; }
+    .cell, .cell.wide { grid-column: span 2; }
+    .betagrid { grid-template-columns: 1fr; gap: 32px; }
+    .lyric-line { font-size: 1.45rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lyric-line .w, .popup { transition: none; }
+  }
 </style>
 </head>
 <body>
@@ -118,96 +209,175 @@
 <header>
   <div class="wrap nav">
     <div class="logo"><span class="mark">🎤</span> <span><span class="head">Poly</span>oke</span></div>
-    <nav>
+    <nav class="nav-links">
       <a href="mailto:jnaeemdev@gmail.com">Support</a>
-      <a class="cta" href="#beta">Join the beta</a>
+      <a class="btn" href="#beta">Join the beta</a>
     </nav>
   </div>
 </header>
 
+<main>
 <section class="hero wrap">
-  <h1>Learn languages by <em>singing</em> the songs you love</h1>
-  <p class="tagline">Sing it till you speak it.</p>
-  <p class="sub">Polyoke turns real music into language lessons — karaoke-style synced
-     lyrics with instant translations and easy-to-read pronunciation. Tap any word to
-     learn it, then lock it in with quick, game-like lessons.</p>
-  <span class="saypoly"><b>Poly</b>glot + kara<b>oke</b> &nbsp;·&nbsp; say it <b>pol-ee-OH-kee</b></span>
   <div>
-    <a class="herocta" href="#beta">Join the closed beta</a>
+    <h1>Sing it till you speak it.</h1>
+    <p class="sub">Polyoke turns the songs you love into language lessons.
+       Sing along karaoke-style with synced lyrics, see what every line means,
+       read every word the easy way — then play quick games built from what
+       you just sang.</p>
+    <p class="saypoly"><b>Poly</b>glot + kara<b>oke</b>, say it <b>pol&#8209;ee&#8209;OH&#8209;kee</b></p>
+    <div class="hero-ctas">
+      <a class="btn big" href="#beta">Join the closed beta</a>
+      <span class="stores">Free · no account needed<br>App Store &amp; Google Play soon</span>
+    </div>
   </div>
-  <div class="badges">
-    <div class="badge"><strong>App Store</strong>Coming soon</div>
-    <div class="badge"><strong>Google Play</strong>Coming soon</div>
-  </div>
-</section>
 
-<section class="features wrap">
-  <div class="card">
-    <div class="icon">🎤</div>
-    <h3>Sing along, line by line</h3>
-    <p>Time-synced lyrics highlight as the song plays, with translation and
-       pronunciation for every line — at full speed or slowed down.</p>
-  </div>
-  <div class="card">
-    <div class="icon">👆</div>
-    <h3>Tap any word</h3>
-    <p>Instant meaning, pronunciation, and an example sentence for every word
-       in the lyrics. Save the good ones to study later.</p>
-  </div>
-  <div class="card">
-    <div class="icon">🧠</div>
-    <h3>Bite-size study games</h3>
-    <p>Short lessons built from the songs you sing — multiple choice,
-       fill-in-the-blank, and matching, with combos and points.</p>
-  </div>
-  <div class="card">
-    <div class="icon">🔥</div>
-    <h3>Streaks &amp; badges</h3>
-    <p>Daily streaks, XP, levels, and badges keep you coming back — and your
-       progress syncs across devices with a free account.</p>
-  </div>
-</section>
-
-<section class="langs wrap">
-  <h2>Ten languages and counting</h2>
-  <p>Thai · Japanese · Korean · Chinese · Spanish · French · German · Italian · Portuguese · Hindi</p>
-  <div class="flagrow">🇹🇭🇯🇵🇰🇷🇨🇳🇪🇸🇫🇷🇩🇪🇮🇹🇧🇷🇮🇳</div>
-</section>
-
-<section class="beta wrap" id="beta">
-  <div class="betacard">
-    <h2>Join the closed beta</h2>
-    <p>Be one of the first to sing. iPhone invites arrive by email through
-       TestFlight; Android testers get a Google Play opt-in link.</p>
-    <form class="betaform" id="betaForm" novalidate>
-      <div>
-        <label class="fieldlabel" for="email">Email</label>
-        <input type="email" id="email" name="email" placeholder="you@example.com" required maxlength="320" autocomplete="email">
+  <div class="demo" aria-label="Demo of karaoke lyrics with translation">
+    <div class="demo-top">
+      <div class="demo-song">
+        <span class="demo-cover">🎵</span>
+        <span><span class="t" id="demoTitle">Sing to Speak</span><br><span class="a">how Polyoke looks mid-song</span></span>
       </div>
-      <div>
-        <span class="fieldlabel">Your phone</span>
-        <div class="platforms">
-          <span>
-            <input type="radio" id="p-ios" name="platform" value="ios" required>
-            <label class="choice" for="p-ios"><span>iPhone</span>via TestFlight</label>
-          </span>
-          <span>
-            <input type="radio" id="p-android" name="platform" value="android">
-            <label class="choice" for="p-android"><span>Android</span>via Google Play</label>
-          </span>
+      <span class="demo-lang" id="demoLang">Thai</span>
+    </div>
+    <div class="lyric">
+      <div class="lyric-line" id="lyricLine"></div>
+      <div class="pron" id="pronLine"></div>
+      <div class="trans" id="transLine"></div>
+    </div>
+    <div class="popup" id="wordPopup">
+      <div class="pw"><span id="pwWord"></span><small id="pwPron"></small></div>
+      <div class="pm" id="pwMean"></div>
+    </div>
+    <div class="demo-bar">
+      <span class="playdot">▶</span>
+      <span class="track"><i id="trackFill"></i></span>
+    </div>
+    <div class="demo-hint">In the app: tap any word for its meaning — this line does it for you.</div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="kicker">Three steps, one song</h2>
+  <p class="lede">No course, no curriculum. Your playlist is the lesson plan.</p>
+  <div class="steps">
+    <div class="step">
+      <h3>Pick any song</h3>
+      <p>Search the music you already love in ten languages — or start from
+         hand-picked hits. Suggestions appear as you type.</p>
+    </div>
+    <div class="step">
+      <h3>Sing it</h3>
+      <p>The video plays while synced lyrics light up word by word, with the
+         meaning and pronunciation of every line right there. Too fast? Slow
+         the whole song down.</p>
+    </div>
+    <div class="step">
+      <h3>Keep the words</h3>
+      <p>Tap words you want, then lock them in with quick lessons made from
+         that exact song — multiple choice, matching, fill-in-the-blank.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="kicker">Built for the fun part of learning</h2>
+  <p class="lede">Most apps drill you with flashcards of other people's sentences.
+     Polyoke starts from music you actually listen to, so the words come with a
+     melody attached — and stick.</p>
+  <div class="bento">
+    <div class="cell wide">
+      <h3><span class="lamp sky"></span>Karaoke mode</h3>
+      <p>Time-synced lyrics highlight as the song plays, full speed or slowed
+         down, with translation and easy-to-read pronunciation for every line.
+         Thai, Japanese, Korean and Chinese come romanized, and you can switch
+         that off the day you don't need it.</p>
+    </div>
+    <div class="cell wide">
+      <h3><span class="lamp lilac"></span>Tap any word</h3>
+      <p>Every word in the lyrics is tappable: meaning, pronunciation, and an
+         example sentence on the spot. Save the good ones to your own list for
+         studying later.</p>
+    </div>
+    <div class="cell">
+      <h3><span class="lamp lime"></span>Study games</h3>
+      <p>Bite-size lessons built from the songs you sing, with combos and
+         points — not from a textbook.</p>
+    </div>
+    <div class="cell">
+      <h3><span class="lamp coral"></span>Streaks &amp; badges</h3>
+      <p>Daily streaks, XP, levels and badges keep you coming back for one
+         more song.</p>
+    </div>
+    <div class="cell">
+      <h3><span class="lamp sky"></span>Free to sing</h3>
+      <p>Works without an account. Sign up free when you want your progress
+         to follow you across devices.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="kicker">Ten languages and counting</h2>
+  <p class="lede">Every song in its real language, with help reading the script when you need it.</p>
+  <div class="langchips">
+    <span class="chip">🇹🇭 Thai</span>
+    <span class="chip">🇯🇵 Japanese</span>
+    <span class="chip">🇰🇷 Korean</span>
+    <span class="chip">🇨🇳 Chinese</span>
+    <span class="chip">🇪🇸 Spanish</span>
+    <span class="chip">🇫🇷 French</span>
+    <span class="chip">🇩🇪 German</span>
+    <span class="chip">🇮🇹 Italian</span>
+    <span class="chip">🇧🇷 Portuguese</span>
+    <span class="chip">🇮🇳 Hindi</span>
+  </div>
+</section>
+
+<section class="wrap" id="beta">
+  <div class="betagrid">
+    <div class="pitch">
+      <h2 class="kicker">Be one of the first to sing</h2>
+      <p>The closed beta is small on purpose — early singers shape what gets
+         built next. Here's how an invite works:</p>
+      <ul>
+        <li>On iPhone, the invite arrives by email through TestFlight.</li>
+        <li>On Android, you get a Google Play opt-in link — it has to go to
+            the email of your Google account.</li>
+        <li>No charge, no card, and your feedback goes straight to the top
+            of the list.</li>
+      </ul>
+    </div>
+    <div class="betacard">
+      <form class="betaform" id="betaForm" novalidate>
+        <div>
+          <label class="fieldlabel" for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required maxlength="320" autocomplete="email">
         </div>
-      </div>
-      <div>
-        <label class="fieldlabel" for="language">Language you want to learn <span style="color:#484F58">(optional)</span></label>
-        <input type="text" id="language" name="language" placeholder="Thai, Japanese, Spanish…" maxlength="80">
-      </div>
-      <button type="submit" id="betaSubmit">Request an invite</button>
-      <div class="formmsg" id="formMsg" role="status"></div>
-      <p class="finehint">Your email is used only to send the beta invite — nothing else.
-         Android invites go to the email of your Google account.</p>
-    </form>
+        <div>
+          <span class="fieldlabel">Your phone</span>
+          <div class="platforms">
+            <span>
+              <input type="radio" id="p-ios" name="platform" value="ios" required>
+              <label class="choice" for="p-ios"><span>iPhone</span>via TestFlight</label>
+            </span>
+            <span>
+              <input type="radio" id="p-android" name="platform" value="android">
+              <label class="choice" for="p-android"><span>Android</span>via Google Play</label>
+            </span>
+          </div>
+        </div>
+        <div>
+          <label class="fieldlabel" for="language">Language you want to learn <span style="color:#484F58">(optional)</span></label>
+          <input type="text" id="language" name="language" placeholder="Thai, Japanese, Spanish…" maxlength="80">
+        </div>
+        <button class="btn" type="submit" id="betaSubmit">Request an invite</button>
+        <div class="formmsg" id="formMsg" role="status"></div>
+        <p class="finehint">Your email is used only to send the beta invite — nothing else.</p>
+      </form>
+    </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
@@ -221,6 +391,110 @@
 </footer>
 
 <script>
+/* ---------- karaoke demo (original lines, not song lyrics) ---------- */
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lines = [
+    { lang: 'Thai', trans: 'Sing until you can speak',
+      words: [
+        { w: 'ร้อง', p: 'rong', m: 'to sing' },
+        { w: 'เพลง', p: 'phleng', m: 'song' },
+        { w: 'จน', p: 'jon', m: 'until' },
+        { w: 'พูด', p: 'phut', m: 'to speak' },
+        { w: 'ได้', p: 'dai', m: 'can, able to' }
+      ], tap: 3 },
+    { lang: 'Japanese', trans: 'Learn the words by singing',
+      words: [
+        { w: '歌って', p: 'utatte', m: 'sing, and…' },
+        { w: '言葉を', p: 'kotoba o', m: 'words' },
+        { w: '覚える', p: 'oboeru', m: 'to learn, memorize' }
+      ], tap: 1 },
+    { lang: 'Spanish', trans: 'Sing until you speak it',
+      words: [
+        { w: 'Canta', p: 'KAHN-tah', m: 'sing!' },
+        { w: 'hasta', p: 'AHS-tah', m: 'until' },
+        { w: 'que', p: 'keh', m: 'that' },
+        { w: 'lo', p: 'loh', m: 'it' },
+        { w: 'hables', p: 'AH-blehs', m: 'you speak' }
+      ], tap: 4 },
+    { lang: 'Korean', trans: 'Learn while you sing',
+      words: [
+        { w: '노래하며', p: 'no-rae-ha-myeo', m: 'while singing' },
+        { w: '배워요', p: 'bae-wo-yo', m: 'to learn (polite)' }
+      ], tap: 0 }
+  ];
+
+  var li = 0;
+  var lineEl = document.getElementById('lyricLine');
+  var pronEl = document.getElementById('pronLine');
+  var transEl = document.getElementById('transLine');
+  var langEl = document.getElementById('demoLang');
+  var fillEl = document.getElementById('trackFill');
+  var pop = document.getElementById('wordPopup');
+  var pwW = document.getElementById('pwWord'), pwP = document.getElementById('pwPron'), pwM = document.getElementById('pwMean');
+  var BEAT = 700;
+
+  function render(line) {
+    langEl.textContent = line.lang;
+    lineEl.innerHTML = '';
+    line.words.forEach(function (x, i) {
+      var s = document.createElement('span');
+      s.className = 'w';
+      s.textContent = x.w;
+      lineEl.appendChild(s);
+      if (i < line.words.length - 1) lineEl.appendChild(document.createTextNode(' '));
+    });
+    pronEl.textContent = line.words.map(function (x) { return x.p; }).join(' · ');
+    transEl.textContent = line.trans;
+  }
+
+  function play() {
+    var line = lines[li];
+    render(line);
+    var spans = lineEl.querySelectorAll('.w');
+    pop.classList.remove('show');
+
+    if (reduced) {
+      spans.forEach(function (s) { s.classList.add('on'); });
+      fillEl.style.width = '60%';
+      return; // static showcase, no cycling
+    }
+
+    var total = (line.words.length + 4) * BEAT;
+    fillEl.style.transition = 'none'; fillEl.style.width = '0';
+    requestAnimationFrame(function () {
+      fillEl.style.transition = 'width ' + total + 'ms linear';
+      fillEl.style.width = '100%';
+    });
+
+    line.words.forEach(function (x, i) {
+      setTimeout(function () {
+        spans.forEach(function (s, j) {
+          s.classList.toggle('now', j === i);
+          if (j < i) s.classList.add('on');
+        });
+      }, i * BEAT);
+    });
+
+    setTimeout(function () {
+      spans.forEach(function (s) { s.classList.remove('now'); s.classList.add('on'); });
+      var t = line.words[line.tap];
+      var tSpan = spans[line.tap];
+      tSpan.classList.add('now');
+      pwW.textContent = t.w; pwP.textContent = t.p; pwM.textContent = t.m;
+      pop.classList.add('show');
+    }, line.words.length * BEAT + 200);
+
+    setTimeout(function () {
+      pop.classList.remove('show');
+      li = (li + 1) % lines.length;
+      setTimeout(play, 500);
+    }, total);
+  }
+  play();
+})();
+
+/* ---------- beta form ---------- */
 (function () {
   var SUPABASE_URL = 'https://rblavcsdfjsqbgyhvobx.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_klbrjC0z8lhv_XJsOg25SA_gLgy2kLt';
